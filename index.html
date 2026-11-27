@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog resmi Produk Minuman dan Kue Mangrove Nusantara. Olahan sehat buah pidada, daun jeruju, dan nipah pesisir dengan pemesanan langsung via WhatsApp.">
+  <title>Produk Minuman dan Kue Mangrove — Cita Rasa Pesisir Nusantara</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            krem: {
+              DEFAULT: '#F6F1E9',
+              light: '#FBF8F3',
+              dark: '#EAE2D3'
+            },
+            zaitun: {
+              DEFAULT: '#5C6B4B',
+              dark: '#475439',
+              light: '#748561'
+            },
+            burgundi: {
+              DEFAULT: '#D87355',
+              dark: '#C05E41',
+              light: '#E68D72'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya Kustom & Animasi Halus */
+    body {
+      background-color: #F6F1E9;
+      color: #2C3325;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar untuk Drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F1E9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5C6B4B;
+      border-radius: 9999px;
+    }
+
+    /* Transisi Drawer Keranjang */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Animasi Toast */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundi selection:text-white flex flex-col min-h-screen">
+
+  <!-- ==================== HEADER NAVIGASI RESPONSIF (30% Hijau Zaitun) ==================== -->
+  <header class="sticky top-0 z-40 bg-zaitun text-krem shadow-md border-b border-zaitun-dark/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-krem flex items-center justify-center text-zaitun shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Inline SVG Logo Daun Mangrove -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 16.5 3 21 3c0 4.5-3.5 9-9 9zm0 0C12 7.5 8 4 3 4c0 4.5 3.5 8 9 8z"/>
+              <path stroke-linecap="round" d="M7 21h10"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-base sm:text-lg tracking-wide block leading-tight text-krem">Mangrove Nusantara</span>
+            <span class="text-[11px] uppercase tracking-widest text-krem/80 block">Minuman & Kue Pesisir</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navigasi Utama">
+          <a href="#beranda" class="text-sm font-medium text-krem/90 hover:text-white transition-colors py-2">Beranda</a>
+          <a href="#tentang-kami" class="text-sm font-medium text-krem/90 hover:text-white transition-colors py-2">Tentang Kami</a>
+          <a href="#katalog" class="text-sm font-medium text-krem/90 hover:text-white transition-colors py-2">Katalog Produk</a>
+        </nav>
+
+        <!-- Action Buttons: Keranjang & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="btn-open-cart"
+            type="button"
+            aria-label="Buka Keranjang Belanja"
+            class="relative inline-flex items-center gap-2 bg-burgundi hover:bg-burgundi-dark text-white font-semibold text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span
+              id="cart-badge"
+              class="inline-flex items-center justify-center min-w-[1.35rem] h-5 px-1.5 text-xs font-bold bg-krem text-zaitun-dark rounded-full"
+            >0</span>
+          </button>
+
+          <!-- Hamburger Button (Mobile) -->
+          <button
+            id="btn-mobile-menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka Menu Navigasi"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-krem hover:bg-zaitun-dark focus:outline-none transition-colors"
+          >
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-zaitun-dark border-t border-krem/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-krem hover:bg-zaitun transition-colors">Beranda</a>
+      <a href="#tentang-kami" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-krem hover:bg-zaitun transition-colors">Tentang Kami</a>
+      <a href="#katalog" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-krem hover:bg-zaitun transition-colors">Katalog Produk</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- ==================== HERO SECTION (60% Krem & Aksen Zaitun/Burgundi) ==================== -->
+    <section id="beranda" class="relative overflow-hidden py-12 sm:py-20 lg:py-24 border-b border-krem-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Narasi Hero -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zaitun/10 border border-zaitun/20 text-zaitun text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-burgundi"></span>
+              <span>100% Alami &bull; Pemberdayaan Petani Pesisir</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-zaitun-dark leading-[1.15]">
+              Kelezatan Autentik <span class="text-burgundi italic">Minuman &amp; Kue Mangrove</span> Nusantara
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#4A5340] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Nikmati kesegaran sirup buah pidada kaya vitamin C hingga renyahnya kue kering tepung jeruju dan gula nipah. Setiap sajian dipanen secara berkelanjutan untuk menjaga kelestarian hutan bakau Indonesia.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a
+                href="#katalog"
+                class="inline-flex items-center justify-center gap-2 bg-burgundi hover:bg-burgundi-dark text-white font-semibold px-7 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all text-base"
+              >
+                <span>Jelajahi Katalog</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+
+              <button
+                id="btn-hero-wa"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 bg-zaitun hover:bg-zaitun-dark text-krem font-semibold px-7 py-3.5 rounded-2xl shadow-sm transition-all text-base cursor-pointer"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Konsultasi Pesanan WA</span>
+              </button>
+            </div>
+
+            <!-- Statistik Singkat -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-krem-dark max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-zaitun">100%</p>
+                <p class="text-xs sm:text-sm text-[#58624D]">Buah Bakau Alami</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-burgundi">Tanpa</p>
+                <p class="text-xs sm:text-sm text-[#58624D]">Pengawet Buatan</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-zaitun">8+ Varian</p>
+                <p class="text-xs sm:text-sm text-[#58624D]">Minuman &amp; Kue</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Hero Eksklusif (Inline SVG Aman CSP) -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-krem-light border border-krem-dark rounded-3xl p-6 sm:p-8 shadow-lg">
+              <div class="aspect-square rounded-2xl bg-gradient-to-br from-zaitun/15 via-krem to-burgundi/15 flex items-center justify-center p-4 overflow-hidden">
+                <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-sm" role="img" aria-label="Ilustrasi Sajian Sirup Pidada dan Kue Mangrove">
+                  <!-- Latar Lingkaran Hangat -->
+                  <circle cx="200" cy="200" r="165" fill="#EAE2D3" opacity="0.65"/>
+                  <circle cx="200" cy="200" r="130" fill="#5C6B4B" opacity="0.12"/>
+
+                  <!-- Daun Mangrove Dekoratif -->
+                  <path d="M95 160 C60 110, 110 65, 155 110 C135 140, 115 155, 95 160 Z" fill="#5C6B4B"/>
+                  <path d="M305 140 C340 90, 290 50, 245 95 C265 125, 285 135, 305 140 Z" fill="#748561"/>
+                  <path d="M85 250 C45 230, 65 175, 115 195 C105 220, 95 240, 85 250 Z" fill="#475439"/>
+
+                  <!-- Botol Sirup Mangrove Pidada -->
+                  <rect x="135" y="125" width="68" height="165" rx="18" fill="#D87355"/>
+                  <rect x="152" y="92" width="34" height="38" rx="6" fill="#D87355"/>
+                  <rect x="149" y="82" width="40" height="14" rx="5" fill="#5C6B4B"/>
+                  <!-- Label Botol -->
+                  <rect x="143" y="165" width="52" height="72" rx="8" fill="#F6F1E9"/>
+                  <circle cx="169" cy="192" r="14" fill="#5C6B4B"/>
+                  <path d="M169 183 C175 188, 175 196, 169 201 C163 196, 163 188, 169 183 Z" fill="#F6F1E9"/>
+                  <rect x="153" y="214" width="32" height="5" rx="2.5" fill="#5C6B4B"/>
+                  <rect x="158" y="223" width="22" height="4" rx="2" fill="#D87355"/>
+
+                  <!-- Piring Sajian Kue Mangrove -->
+                  <ellipse cx="245" cy="285" rx="85" ry="18" fill="#5C6B4B"/>
+                  <ellipse cx="245" cy="281" rx="75" ry="13" fill="#FBF8F3"/>
+
+                  <!-- Tumpukan Kue Kering & Bolu Mangrove -->
+                  <rect x="195" y="242" width="54" height="36" rx="12" fill="#C05E41"/>
+                  <path d="M195 254 Q222 244 249 254" stroke="#F6F1E9" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="268" cy="258" r="22" fill="#E68D72"/>
+                  <circle cx="268" cy="258" r="15" fill="#F6F1E9" opacity="0.45"/>
+                  <circle cx="250" cy="232" r="18" fill="#5C6B4B"/>
+                  <circle cx="250" cy="232" r="6" fill="#F6F1E9"/>
+
+                  <!-- Buah Pidada Segar -->
+                  <circle cx="122" cy="276" r="22" fill="#5C6B4B"/>
+                  <path d="M122 246 L116 256 L128 256 Z" fill="#475439"/>
+                  <path d="M110 255 Q122 262 134 255" stroke="#475439" stroke-width="3" fill="none"/>
+                </svg>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-xs sm:text-sm text-[#4A5340] px-1">
+                <span class="font-semibold text-zaitun-dark">Sajian Khas Pesisir</span>
+                <span class="px-2.5 py-1 rounded-lg bg-burgundi/15 text-burgundi-dark font-semibold">Dipanen Lestari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TENTANG KAMI (Edukasi Manfaat & Kelestarian) ==================== -->
+    <section id="tentang-kami" class="py-14 sm:py-20 bg-krem-light border-b border-krem-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundi">Tentang Kami &amp; Ekosistem</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-zaitun-dark">
+            Dari Hutan Bakau untuk Kesehatan Keluarga &amp; Kelestarian Alam
+          </h2>
+          <p class="text-sm sm:text-base text-[#4A5340] leading-relaxed">
+            Kami bermitra langsung dengan kelompok tani dan pengrajin kuliner pesisir Nusantara untuk mengolah hasil hutan mangrove non-kayu menjadi minuman menyegarkan dan kudapan bernutrisi tinggi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Kartu 1: Buah Pidada -->
+          <article class="bg-krem border border-krem-dark rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-burgundi/15 text-burgundi flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M6.05 6.05L4.636 4.636m12.728 0l-1.414 1.414M6.05 17.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-zaitun-dark mb-2">Buah Pidada (Sonneratia)</h3>
+            <p class="text-sm text-[#4A5340] leading-relaxed">
+              Kaya akan vitamin C, antioksidan alami, dan pektin. Cita rasa asam-manis segarnya sangat ideal dijadikan sirup botolan, selai alami, hingga minuman herbal dingin.
+            </p>
+          </article>
+
+          <!-- Kartu 2: Daun & Buah Jeruju -->
+          <article class="bg-krem border border-krem-dark rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-zaitun/15 text-zaitun flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-zaitun-dark mb-2">Daun &amp; Tepung Jeruju</h3>
+            <p class="text-sm text-[#4A5340] leading-relaxed">
+              Tanaman mangrove pesisir yang diolah higienis menjadi teh celup herbal penenang serta campuran tepung renyah bebas bahan kimia untuk keripik dan kue kering gurih.
+            </p>
+          </article>
+
+          <!-- Kartu 3: Nira & Tepung Nipah -->
+          <article class="bg-krem border border-krem-dark rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-burgundi/15 text-burgundi flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-zaitun-dark mb-2">Nira &amp; Tepung Nipah</h3>
+            <p class="text-sm text-[#4A5340] leading-relaxed">
+              Menghasilkan gula semut rendah indeks glikemik dan tepung lembut berserat tinggi sebagai bahan dasar brownies, bolu kukus, dan nastar selai mangrove.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KATALOG PRODUK INTERAKTIF ==================== -->
+    <section id="katalog" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Judul Katalog -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-burgundi">Katalog Pilihan</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-zaitun-dark mt-1">
+              Produk Minuman &amp; Kue Mangrove
+            </h2>
+          </div>
+
+          <!-- Pencarian Real-Time -->
+          <div class="w-full md:w-80">
+            <label for="search-input" class="sr-only">Cari produk mangrove</label>
+            <div class="relative">
+              <input
+                id="search-input"
+                type="search"
+                maxlength="60"
+                placeholder="Cari sirup pidada, brownies, teh..."
+                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-krem-light border border-zaitun/30 text-sm text-[#2C3325] placeholder-[#7A846E] focus:outline-none focus:ring-2 focus:ring-burgundi focus:border-burgundi transition-all"
+              >
+              <svg class="w-5 h-5 text-zaitun absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-2.5 mb-8" role="tablist" aria-label="Filter Kategori Produk">
+          <button type="button" data-category="Semua" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-zaitun text-krem shadow-sm">
+            Semua Produk
+          </button>
+          <button type="button" data-category="Minuman Mangrove" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-krem-light text-zaitun-dark border border-krem-dark hover:border-zaitun">
+            Minuman Mangrove
+          </button>
+          <button type="button" data-category="Kue & Camilan" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-krem-light text-zaitun-dark border border-krem-dark hover:border-zaitun">
+            Kue &amp; Camilan
+          </button>
+          <button type="button" data-category="Paket Bundling" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-krem-light text-zaitun-dark border border-krem-dark hover:border-zaitun">
+            Paket Bundling
+          </button>
+        </div>
+
+        <!-- Info Jumlah Hasil -->
+        <div class="flex items-center justify-between mb-6 text-sm text-[#4A5340]">
+          <p id="catalog-count-info">Menampilkan 8 produk pilihan</p>
+          <button id="btn-reset-filter" type="button" class="hidden text-burgundi hover:text-burgundi-dark font-semibold underline cursor-pointer">
+            Reset Pencarian
+          </button>
+        </div>
+
+        <!-- Grid Kartu Produk (Diisi secara aman melalui DOM API / textContent) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+        <!-- Empty State saat tidak ditemukan -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-krem-light rounded-3xl border border-krem-dark">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-zaitun/10 text-zaitun flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-zaitun-dark mb-1">Produk Tidak Ditemukan</h3>
+          <p class="text-sm text-[#4A5340] mb-5">Coba gunakan kata kunci lain atau pilih kategori produk yang tersedia.</p>
+          <button id="btn-empty-reset" type="button" class="bg-burgundi hover:bg-burgundi-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+            Tampilkan Semua Produk
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (30% Hijau Zaitun) ==================== -->
+  <footer class="bg-zaitun text-krem pt-12 pb-8 border-t border-zaitun-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-krem/15">
+        <div class="space-y-3">
+          <span class="font-serif text-xl font-bold block text-krem">Produk Minuman dan Kue Mangrove</span>
+          <p class="text-sm text-krem/80 leading-relaxed">
+            Menghadirkan olahan buah pidada, jeruju, dan nipah berkualitas tinggi langsung dari sentra pemberdayaan masyarakat pesisir Indonesia.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <span class="font-semibold text-sm uppercase tracking-wider text-krem/90 block">Navigasi Cepat</span>
+          <ul class="space-y-2 text-sm text-krem/80">
+            <li><a href="#beranda" class="hover:text-white transition-colors">Beranda Utama</a></li>
+            <li><a href="#tentang-kami" class="hover:text-white transition-colors">Tentang Ekosistem Mangrove</a></li>
+            <li><a href="#katalog" class="hover:text-white transition-colors">Katalog Minuman &amp; Kue</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <span class="font-semibold text-sm uppercase tracking-wider text-krem/90 block">Layanan Pelanggan B2C</span>
+          <p class="text-sm text-krem/80">
+            Pemesanan langsung via WhatsApp setiap Senin &ndash; Sabtu (08.00 &ndash; 17.00 WIB). Pengiriman aman ke seluruh Indonesia.
+          </p>
+          <button
+            id="btn-footer-wa"
+            type="button"
+            class="inline-flex items-center gap-2 bg-burgundi hover:bg-burgundi-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+          >
+            <span>Hubungi Admin WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-krem/75">
+        <p>&copy; 2026 Produk Minuman dan Kue Mangrove Nusantara. Seluruh hak cipta dilindungi.</p>
+        <p>Pangan Lestari &bull; Ramah Ekosistem Pesisir</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER DRAWER KERANJANG BELANJA ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <!-- Backdrop -->
+    <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 bg-black/50 backdrop-blur-xs opacity-0"></div>
+
+    <!-- Panel Kanan -->
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div id="cart-panel" class="drawer-panel w-screen max-w-md bg-krem shadow-2xl flex flex-col justify-between translate-x-full border-l border-krem-dark">
+        <!-- Header Drawer -->
+        <div class="px-5 py-4 bg-zaitun text-krem flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-burgundi-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <h2 id="cart-drawer-title" class="font-serif text-lg font-bold">Keranjang Belanja</h2>
+          </div>
+          <button
+            id="btn-close-cart"
+            type="button"
+            aria-label="Tutup Keranjang"
+            class="p-2 rounded-xl text-krem/80 hover:text-white hover:bg-zaitun-dark transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+          <div id="cart-items-container" class="space-y-3"></div>
+
+          <!-- Empty Cart State -->
+          <div id="cart-empty-state" class="text-center py-12 px-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-zaitun/10 text-zaitun flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17"/>
+              </svg>
+            </div>
+            <p class="font-serif text-lg font-bold text-zaitun-dark">Keranjang Masih Kosong</p>
+            <p class="text-xs sm:text-sm text-[#4A5340] mt-1 mb-4">Pilih minuman segar atau kue mangrove favorit Anda terlebih dahulu.</p>
+            <button id="btn-cart-browse" type="button" class="bg-zaitun hover:bg-zaitun-dark text-krem text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+              Lihat Katalog Produk
+            </button>
+          </div>
+
+          <!-- Formulir Data Pelanggan (Muncul jika ada item) -->
+          <div id="checkout-form-section" class="hidden pt-4 border-t border-krem-dark space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-zaitun">Data Pemesan</span>
+              <button id="btn-clear-cart-prompt" type="button" class="text-xs text-burgundi hover:text-burgundi-dark font-semibold underline cursor-pointer">
+                Kosongkan Keranjang
+              </button>
+            </div>
+
+            <div>
+              <label for="customer-name" class="block text-xs font-semibold text-zaitun-dark mb-1">
+                Nama Lengkap <span class="text-burgundi">*</span>
+              </label>
+              <input
+                id="customer-name"
+                type="text"
+                maxlength="50"
+                placeholder="Contoh: Siti Rahmawati"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-krem-light border border-zaitun/30 text-sm text-[#2C3325] focus:outline-none focus:ring-2 focus:ring-burgundi"
+              >
+            </div>
+
+            <div>
+              <label for="customer-note" class="block text-xs font-semibold text-zaitun-dark mb-1">
+                Alamat Singkat / Catatan (Opsional)
+              </label>
+              <textarea
+                id="customer-note"
+                rows="2"
+                maxlength="140"
+                placeholder="Contoh: Kirim ke Surabaya, tingkat kemanisan normal"
+                class="w-full px-3.5 py-2 rounded-xl bg-krem-light border border-zaitun/30 text-sm text-[#2C3325] focus:outline-none focus:ring-2 focus:ring-burgundi resize-none"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Ringkasan & Tombol Checkout WhatsApp -->
+        <div id="cart-footer" class="hidden p-5 bg-krem-light border-t border-krem-dark space-y-3">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-[#4A5340]">Total Item</span>
+            <span id="cart-total-qty" class="font-semibold text-zaitun-dark">0 item</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-zaitun-dark">Subtotal Pesanan</span>
+            <span id="cart-subtotal" class="font-serif text-xl font-bold text-burgundi">Rp 0</span>
+          </div>
+          <button
+            id="btn-checkout-wa"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 bg-burgundi hover:bg-burgundi-dark text-white font-semibold py-3.5 px-5 rounded-2xl shadow-md transition-all active:scale-98 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Pesan Sekarang via WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI CUSTOM (Pengganti confirm() Browser) ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-krem border border-krem-dark rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-burgundi/15 text-burgundi flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 id="modal-title" class="font-serif text-xl font-bold text-zaitun-dark">Kosongkan Keranjang?</h3>
+        <p id="modal-desc" class="text-sm text-[#4A5340] mt-1">Semua produk mangrove yang telah Anda pilih di keranjang akan dihapus.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btn-modal-cancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-zaitun-dark bg-krem-dark hover:bg-zaitun/15 transition-colors cursor-pointer">
+          Batal
+        </button>
+        <button id="btn-modal-confirm" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-burgundi hover:bg-burgundi-dark transition-colors cursor-pointer">
+          Ya, Kosongkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT MODULAR & AMAN (Anti-XSS / textContent) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Nomor WhatsApp Tujuan Bisnis (Format Internasional tanpa +)
+      const WHATSAPP_ADMIN_PHONE = '6281234567890';
+      const STORAGE_KEY = 'mangrove_nusantara_cart_v1';
+
+      // Data Katalog Produk Mangrove (8 Produk Autentik)
+      const PRODUCTS = [
+        {
+          id: 'mnv-01',
+          name: 'Sirup Buah Pidada Merah',
+          category: 'Minuman Mangrove',
+          price: 38000,
+          unit: 'Botol 350 ml',
+          badge: 'Terlaris',
+          description: 'Sari buah pidada pesisir pilihan dengan gula tebu murni. Menyegarkan, kaya vitamin C, dan tanpa pewarna sintetik.',
+          artType: 'sirup'
+        },
+        {
+          id: 'mnv-02',
+          name: 'Teh Celup Daun Jeruju Herbal',
+          category: 'Minuman Mangrove',
+          price: 28000,
+          unit: 'Box 20 Kantong',
+          badge: 'Favorit',
+          description: 'Seduhan daun jeruju mangrove yang dikeringkan alami untuk membantu menjaga daya tahan tubuh dan relaksasi.',
+          artType: 'teh'
+        },
+        {
+          id: 'mnv-03',
+          name: 'Sari Nipah Madu Pesisir',
+          category: 'Minuman Mangrove',
+          price: 22000,
+          unit: 'Botol 250 ml',
+          badge: '',
+          description: 'Minuman siap minum berbahan nira nipah segar berpadu madu hutan bakau dengan rasa manis alami yang ringan.',
+          artType: 'sari'
+        },
+        {
+          id: 'mnv-04',
+          name: 'Brownies Panggang Tepung Nipah',
+          category: 'Kue & Camilan',
+          price: 45000,
+          unit: 'Kotak 300 gr',
+          badge: 'Terlaris',
+          description: 'Brownies cokelat lembut berbahan tepung buah nipah berserat tinggi dengan taburan kacang kenari panggang.',
+          artType: 'brownies'
+        },
+        {
+          id: 'mnv-05',
+          name: 'Nastar Lumer Selai Pidada',
+          category: 'Kue & Camilan',
+          price: 52000,
+          unit: 'Toples 350 gr',
+          badge: 'Spesial',
+          description: 'Kue kering mentega premium dengan isian selai buah pidada asam-manis buatan rumahan yang lumer di mulut.',
+          artType: 'nastar'
+        },
+        {
+          id: 'mnv-06',
+          name: 'Keripik Renyah Daun Jeruju',
+          category: 'Kue & Camilan',
+          price: 20000,
+          unit: 'Pouch 150 gr',
+          badge: '',
+          description: 'Camilan gurih daun jeruju muda berlapis tepung beras rempah ketumbar, digoreng tiris hingga renyah tahan lama.',
+          artType: 'keripik'
+        },
+        {
+          id: 'mnv-07',
+          name: 'Bolu Kukus Gula Semut Nipah',
+          category: 'Kue & Camilan',
+          price: 35000,
+          unit: 'Kotak Isi 6',
+          badge: '',
+          description: 'Kue bolu mekar beraroma karamel alami dari gula semut nira nipah, empuk dan cocok untuk teman minum teh sore.',
+          artType: 'bolu'
+        },
+        {
+          id: 'mnv-08',
+          name: 'Paket Hampers Pesisir Lestari',
+          category: 'Paket Bundling',
+          price: 115000,
+          unit: '1 Sirup + 2 Kue',
+          badge: 'Hemat',
+          description: 'Kombinasi lengkap 1 Sirup Pidada Merah, 1 Brownies Tepung Nipah, dan 1 Keripik Jeruju dalam kemasan eksklusif.',
+          artType: 'bundling'
+        }
+      ];
+
+      // State Aplikasi
+      let state = {
+        selectedCategory: 'Semua',
+        searchQuery: '',
+        cart: loadCartFromStorage()
+      };
+
+      // Utilitas Format Rupiah
+      function formatRupiah(amount) {
+        return 'Rp ' + Number(amount).toLocaleString('id-ID');
+      }
+
+      // Sanitasi Input Teks (Mencegah karakter kontrol & whitespace berlebih)
+      function sanitizeText(raw, maxLen) {
+        if (typeof raw !== 'string') return '';
+        return raw
+          .replace(/[\u0000-\u001F\u007F<>]/g, '')
+          .trim()
+          .slice(0, maxLen);
+      }
+
+      // Manajemen LocalStorage yang Aman
+      function loadCartFromStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (item) {
+            return (
+              item &&
+              typeof item.id === 'string' &&
+              Number.isInteger(item.qty) &&
+              item.qty > 0 &&
+              item.qty <= 99 &&
+              PRODUCTS.some(function (p) { return p.id === item.id; })
+            );
+          });
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCartToStorage() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+        } catch (err) {
+          showToast('Penyimpanan lokal tidak tersedia, keranjang aktif sementara.', 'warning');
+        }
+      }
+
+      // Generator Ilustrasi SVG Produk (100% Lokal Tanpa External URL)
+      function createProductIllustration(artType) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 240 160');
+        svg.setAttribute('class', 'w-full h-full');
+        svg.setAttribute('aria-hidden', 'true');
+
+        // Latar Lembut
+        const bg = document.createElementNS(svgNS, 'rect');
+        bg.setAttribute('width', '240');
+        bg.setAttribute('height', '160');
+        bg.setAttribute('fill', '#EAE2D3');
+        svg.appendChild(bg);
+
+        // Aksen Lingkaran
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', '120');
+        circle.setAttribute('cy', '82');
+        circle.setAttribute('r', '56');
+        circle.setAttribute('fill', '#5C6B4B');
+        circle.setAttribute('opacity', '0.14');
+        svg.appendChild(circle);
+
+        // Daun Mangrove Kiri & Kanan
+        const leafLeft = document.createElementNS(svgNS, 'path');
+        leafLeft.setAttribute('d', 'M68 112 C45 88, 68 62, 92 84 C82 98, 75 106, 68 112 Z');
+        leafLeft.setAttribute('fill', '#5C6B4B');
+        svg.appendChild(leafLeft);
+
+        const leafRight = document.createElementNS(svgNS, 'path');
+        leafRight.setAttribute('d', 'M172 112 C195 88, 172 62, 148 84 C158 98, 165 106, 172 112 Z');
+        leafRight.setAttribute('fill', '#748561');
+        svg.appendChild(leafRight);
+
+        if (artType === 'sirup' || artType === 'sari') {
+          const bottle = document.createElementNS(svgNS, 'rect');
+          bottle.setAttribute('x', '98');
+          bottle.setAttribute('y', '48');
+          bottle.setAttribute('width', '44');
+          bottle.setAttribute('height', '86');
+          bottle.setAttribute('rx', '12');
+          bottle.setAttribute('fill', artType === 'sirup' ? '#D87355' : '#5C6B4B');
+          svg.appendChild(bottle);
+
+          const neck = document.createElementNS(svgNS, 'rect');
+          neck.setAttribute('x', '110');
+          neck.setAttribute('y', '28');
+          neck.setAttribute('width', '20');
+          neck.setAttribute('height', '22');
+          neck.setAttribute('rx', '4');
+          neck.setAttribute('fill', artType === 'sirup' ? '#D87355' : '#5C6B4B');
+          svg.appendChild(neck);
+
+          const cap = document.createElementNS(svgNS, 'rect');
+          cap.setAttribute('x', '108');
+          cap.setAttribute('y', '22');
+          cap.setAttribute('width', '24');
+          cap.setAttribute('height', '8');
+          cap.setAttribute('rx', '3');
+          cap.setAttribute('fill', '#475439');
+          svg.appendChild(cap);
+
+          const label = document.createElementNS(svgNS, 'rect');
+          label.setAttribute('x', '104');
+          label.setAttribute('y', '72');
+          label.setAttribute('width', '32');
+          label.setAttribute('height', '38');
+          label.setAttribute('rx', '6');
+          label.setAttribute('fill', '#F6F1E9');
+          svg.appendChild(label);
+        } else if (artType === 'teh') {
+          const box = document.createElementNS(svgNS, 'rect');
+          box.setAttribute('x', '84');
+          box.setAttribute('y', '46');
+          box.setAttribute('width', '72');
+          box.setAttribute('height', '82');
+          box.setAttribute('rx', '12');
+          box.setAttribute('fill', '#5C6B4B');
+          svg.appendChild(box);
+
+          const band = document.createElementNS(svgNS, 'rect');
+          band.setAttribute('x', '84');
+          band.setAttribute('y', '74');
+          band.setAttribute('width', '72');
+          band.setAttribute('height', '26');
+          band.setAttribute('fill', '#F6F1E9');
+          svg.appendChild(band);
+
+          const tag = document.createElementNS(svgNS, 'circle');
+          tag.setAttribute('cx', '120');
+          tag.setAttribute('cy', '87');
+          tag.setAttribute('r', '9');
+          tag.setAttribute('fill', '#D87355');
+          svg.appendChild(tag);
+        } else if (artType === 'bundling') {
+          const hamper = document.createElementNS(svgNS, 'rect');
+          hamper.setAttribute('x', '76');
+          hamper.setAttribute('y', '58');
+          hamper.setAttribute('width', '88');
+          hamper.setAttribute('height', '70');
+          hamper.setAttribute('rx', '14');
+          hamper.setAttribute('fill', '#D87355');
+          svg.appendChild(hamper);
+
+          const ribbonV = document.createElementNS(svgNS, 'rect');
+          ribbonV.setAttribute('x', '114');
+          ribbonV.setAttribute('y', '58');
+          ribbonV.setAttribute('width', '12');
+          ribbonV.setAttribute('height', '70');
+          ribbonV.setAttribute('fill', '#F6F1E9');
+          svg.appendChild(ribbonV);
+
+          const bow = document.createElementNS(svgNS, 'circle');
+          bow.setAttribute('cx', '120');
+          bow.setAttribute('cy', '54');
+          bow.setAttribute('r', '11');
+          bow.setAttribute('fill', '#5C6B4B');
+          svg.appendChild(bow);
+        } else {
+          // Sajian Kue & Camilan
+          const plate = document.createElementNS(svgNS, 'ellipse');
+          plate.setAttribute('cx', '120');
+          plate.setAttribute('cy', '124');
+          plate.setAttribute('rx', '58');
+          plate.setAttribute('ry', '11');
+          plate.setAttribute('fill', '#5C6B4B');
+          svg.appendChild(plate);
+
+          const cakeMain = document.createElementNS(svgNS, 'rect');
+          cakeMain.setAttribute('x', '86');
+          cakeMain.setAttribute('y', '74');
+          cakeMain.setAttribute('width', '68');
+          cakeMain.setAttribute('height', '44');
+          cakeMain.setAttribute('rx', '14');
+          cakeMain.setAttribute('fill', '#D87355');
+          svg.appendChild(cakeMain);
+
+          const topping = document.createElementNS(svgNS, 'circle');
+          topping.setAttribute('cx', '120');
+          topping.setAttribute('cy', '68');
+          topping.setAttribute('r', '12');
+          topping.setAttribute('fill', '#F6F1E9');
+          svg.appendChild(topping);
+        }
+
+        return svg;
+      }
+
+      // Render Kartu Produk ke Katalog (100% DOM API + textContent)
+      function renderCatalog() {
+        const grid = document.getElementById('product-grid');
+        const emptyState = document.getElementById('empty-state');
+        const countInfo = document.getElementById('catalog-count-info');
+        const resetBtn = document.getElementById('btn-reset-filter');
+
+        // Bersihkan kontainer secara aman
+        while (grid.firstChild) {
+          grid.removeChild(grid.firstChild);
+        }
+
+        const queryLower = state.searchQuery.toLowerCase();
+        const filtered = PRODUCTS.filter(function (product) {
+          const matchCategory = state.selectedCategory === 'Semua' || product.category === state.selectedCategory;
+          const matchSearch =
+            !queryLower ||
+            product.name.toLowerCase().includes(queryLower) ||
+            product.description.toLowerCase().includes(queryLower) ||
+            product.category.toLowerCase().includes(queryLower);
+          return matchCategory && matchSearch;
+        });
+
+        // Perbarui indikator jumlah hasil
+        countInfo.textContent = 'Menampilkan ' + filtered.length + ' dari ' + PRODUCTS.length + ' produk';
+        if (state.searchQuery || state.selectedCategory !== 'Semua') {
+          resetBtn.classList.remove('hidden');
+        } else {
+          resetBtn.classList.add('hidden');
+        }
+
+        if (filtered.length === 0) {
+          grid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+
+        filtered.forEach(function (product) {
+          const card = document.createElement('article');
+          card.className = 'bg-krem-light border border-krem-dark rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group';
+
+          // Wrapper Visual Atas
+          const mediaWrap = document.createElement('div');
+          mediaWrap.className = 'relative h-44 bg-krem-dark/50 overflow-hidden';
+          mediaWrap.appendChild(createProductIllustration(product.artType));
+
+          // Badge Kategori (Kiri Bawah)
+          const catTag = document.createElement('span');
+          catTag.className = 'absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-zaitun/90 text-krem text-[11px] font-semibold';
+          catTag.textContent = product.category;
+          mediaWrap.appendChild(catTag);
+
+          // Badge Terlaris / Spesial (Kanan Atas)
+          if (product.badge) {
+            const badge = document.createElement('span');
+            badge.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-burgundi text-white text-[11px] font-bold shadow-xs';
+            badge.textContent = product.badge;
+            mediaWrap.appendChild(badge);
+          }
+
+          // Konten Teks Kartu
+          const body = document.createElement('div');
+          body.className = 'p-5 flex-1 flex flex-col justify-between space-y-4';
+
+          const infoTop = document.createElement('div');
+          infoTop.className = 'space-y-1.5';
+
+          const unitEl = document.createElement('span');
+          unitEl.className = 'text-xs font-medium text-[#6A755E] block';
+          unitEl.textContent = product.unit;
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'font-serif text-lg font-bold text-zaitun-dark leading-snug group-hover:text-burgundi transition-colors';
+          titleEl.textContent = product.name;
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs sm:text-sm text-[#4A5340] leading-relaxed line-clamp-3';
+          descEl.textContent = product.description;
+
+          infoTop.appendChild(unitEl);
+          infoTop.appendChild(titleEl);
+          infoTop.appendChild(descEl);
+
+          // Harga & Tombol Tambah Keranjang
+          const footerCard = document.createElement('div');
+          footerCard.className = 'pt-3 border-t border-krem-dark flex items-center justify-between gap-2';
+
+          const priceEl = document.createElement('span');
+          priceEl.className = 'font-serif text-lg font-bold text-zaitun-dark';
+          priceEl.textContent = formatRupiah(product.price);
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'inline-flex items-center gap-1.5 bg-burgundi hover:bg-burgundi-dark text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-xs transition-all active:scale-95 cursor-pointer';
+          addBtn.setAttribute('aria-label', 'Tambah ' + product.name + ' ke keranjang');
+          addBtn.textContent = '+ Keranjang';
+          addBtn.addEventListener('click', function () {
+            addToCart(product.id);
+          });
+
+          footerCard.appendChild(priceEl);
+          footerCard.appendChild(addBtn);
+
+          body.appendChild(infoTop);
+          body.appendChild(footerCard);
+
+          card.appendChild(mediaWrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      // Logika Manipulasi Keranjang
+      function addToCart(productId) {
+        const product = PRODUCTS.find(function (p) { return p.id === productId; });
+        if (!product) return;
+
+        const existing = state.cart.find(function (item) { return item.id === productId; });
+        if (existing) {
+          if (existing.qty >= 99) {
+            showToast('Maksimal 99 item per produk.', 'warning');
+            return;
+          }
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: productId, qty: 1 });
+        }
+
+        saveCartToStorage();
+        renderCart();
+        showToast(product.name + ' ditambahkan ke keranjang.');
+      }
+
+      function updateCartQty(productId, delta) {
+        const index = state.cart.findIndex(function (item) { return item.id === productId; });
+        if (index === -1) return;
+
+        const nextQty = state.cart[index].qty + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(index, 1);
+        } else if (nextQty <= 99) {
+          state.cart[index].qty = nextQty;
+        }
+
+        saveCartToStorage();
+        renderCart();
+      }
+
+      function removeCartItem(productId) {
+        state.cart = state.cart.filter(function (item) { return item.id !== productId; });
+        saveCartToStorage();
+        renderCart();
+      }
+
+      function clearAllCart() {
+        state.cart = [];
+        saveCartToStorage();
+        renderCart();
+        showToast('Keranjang belanja telah dikosongkan.');
+      }
+
+      // Render Isi Keranjang & Badge Header (100% DOM API + textContent)
+      function renderCart() {
+        const badge = document.getElementById('cart-badge');
+        const container = document.getElementById('cart-items-container');
+        const emptyState = document.getElementById('cart-empty-state');
+        const formSection = document.getElementById('checkout-form-section');
+        const footer = document.getElementById('cart-footer');
+        const totalQtyEl = document.getElementById('cart-total-qty');
+        const subtotalEl = document.getElementById('cart-subtotal');
+
+        let totalQty = 0;
+        let subtotal = 0;
+
+        while (container.firstChild) {
+          container.removeChild(container.firstChild);
+        }
+
+        state.cart.forEach(function (cartItem) {
+          const product = PRODUCTS.find(function (p) { return p.id === cartItem.id; });
+          if (!product) return;
+
+          const lineTotal = product.price * cartItem.qty;
+          totalQty += cartItem.qty;
+          subtotal += lineTotal;
+
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl bg-krem-light border border-krem-dark flex items-center justify-between gap-3';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex-1';
+
+          const nameEl = document.createElement('p');
+          nameEl.className = 'font-serif font-bold text-sm text-zaitun-dark truncate';
+          nameEl.textContent = product.name;
+
+          const priceMeta = document.createElement('p');
+          priceMeta.className = 'text-xs text-[#58624D] mt-0.5';
+          priceMeta.textContent = formatRupiah(product.price) + ' x ' + cartItem.qty;
+
+          const linePrice = document.createElement('p');
+          linePrice.className = 'text-xs font-bold text-burgundi mt-1';
+          linePrice.textContent = formatRupiah(lineTotal);
+
+          info.appendChild(nameEl);
+          info.appendChild(priceMeta);
+          info.appendChild(linePrice);
+
+          // Kontrol Kuantitas & Hapus
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-1.5';
+
+          const btnDec = document.createElement('button');
+          btnDec.type = 'button';
+          btnDec.className = 'w-8 h-8 rounded-xl bg-krem border border-krem-dark text-zaitun-dark font-bold hover:bg-zaitun hover:text-krem transition-colors cursor-pointer';
+          btnDec.setAttribute('aria-label', 'Kurangi jumlah ' + product.name);
+          btnDec.textContent = '-';
+          btnDec.addEventListener('click', function () {
+            updateCartQty(product.id, -1);
+          });
+
+          const qtyText = document.createElement('span');
+          qtyText.className = 'w-6 text-center text-xs font-bold text-zaitun-dark';
+          qtyText.textContent = String(cartItem.qty);
+
+          const btnInc = document.createElement('button');
+          btnInc.type = 'button';
+          btnInc.className = 'w-8 h-8 rounded-xl bg-krem border border-krem-dark text-zaitun-dark font-bold hover:bg-zaitun hover:text-krem transition-colors cursor-pointer';
+          btnInc.setAttribute('aria-label', 'Tambah jumlah ' + product.name);
+          btnInc.textContent = '+';
+          btnInc.addEventListener('click', function () {
+            updateCartQty(product.id, 1);
+          });
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'ml-1 p-1.5 rounded-xl text-[#7A846E] hover:text-burgundi hover:bg-burgundi/10 transition-colors cursor-pointer';
+          btnDel.setAttribute('aria-label', 'Hapus ' + product.name);
+          btnDel.textContent = '✕';
+          btnDel.addEventListener('click', function () {
+            removeCartItem(product.id);
+          });
+
+          controls.appendChild(btnDec);
+          controls.appendChild(qtyText);
+          controls.appendChild(btnInc);
+          controls.appendChild(btnDel);
+
+          row.appendChild(info);
+          row.appendChild(controls);
+          container.appendChild(row);
+        });
+
+        badge.textContent = String(totalQty);
+        totalQtyEl.textContent = totalQty + ' item';
+        subtotalEl.textContent = formatRupiah(subtotal);
+
+        if (state.cart.length === 0) {
+          emptyState.classList.remove('hidden');
+          formSection.classList.add('hidden');
+          footer.classList.add('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          formSection.classList.remove('hidden');
+          footer.classList.remove('hidden');
+        }
+      }
+
+      // Checkout Terformat via WhatsApp (wa.me)
+      function handleWhatsAppCheckout() {
+        if (state.cart.length === 0) {
+          showToast('Keranjang Anda masih kosong.', 'warning');
+          return;
+        }
+
+        const nameInput = document.getElementById('customer-name');
+        const noteInput = document.getElementById('customer-note');
+
+        const cleanName = sanitizeText(nameInput.value, 50);
+        const cleanNote = sanitizeText(noteInput.value, 140);
+
+        if (cleanName.length < 2) {
+          nameInput.focus();
+          showToast('Mohon isi nama lengkap pemesan (minimal 2 huruf).', 'warning');
+          return;
+        }
+
+        let totalAmount = 0;
+        const lines = [
+          'Halo Admin *Produk Minuman dan Kue Mangrove*,',
+          'Saya ingin melakukan pemesanan berikut:',
+          '',
+          '*Nama Pemesan:* ' + cleanName
+        ];
+
+        if (cleanNote) {
+          lines.push('*Alamat / Catatan:* ' + cleanNote);
+        }
+
+        lines.push('', '*Rincian Pesanan:*');
+
+        state.cart.forEach(function (item, idx) {
+          const prod = PRODUCTS.find(function (p) { return p.id === item.id; });
+          if (!prod) return;
+          const sub = prod.price * item.qty;
+          totalAmount += sub;
+          lines.push((idx + 1) + '. ' + prod.name + ' (' + item.qty + 'x) - ' + formatRupiah(sub));
+        });
+
+        lines.push('', '*Total Estimasi:* ' + formatRupiah(totalAmount));
+        lines.push('', 'Mohon informasi ketersediaan stok & ongkos kirimnya. Terima kasih!');
+
+        const encodedMessage = encodeURIComponent(lines.join('\n'));
+        const waUrl = 'https://wa.me/' + WHATSAPP_ADMIN_PHONE + '?text=' + encodedMessage;
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      // Buka WhatsApp Konsultasi Umum
+      function openGeneralWhatsApp() {
+        const msg = encodeURIComponent(
+          'Halo Admin *Produk Minuman dan Kue Mangrove*, saya ingin bertanya mengenai katalog produk minuman & kue mangrove.'
+        );
+        window.open('https://wa.me/' + WHATSAPP_ADMIN_PHONE + '?text=' + msg, '_blank', 'noopener,noreferrer');
+      }
+
+      // Notifikasi Toast In-Page (Tanpa alert)
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const isWarning = type === 'warning';
+
+        toast.className =
+          'toast-enter pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 ' +
+          (isWarning
+            ? 'bg-burgundi text-white border-burgundi-dark'
+            : 'bg-zaitun-dark text-krem border-zaitun');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+        toast.appendChild(textSpan);
+
+        container.appendChild(toast);
+
+        window.setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          window.setTimeout(function () {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 260);
+        }, 2800);
+      }
+
+      // Kontrol Slide-over Drawer Keranjang
+      function openCartDrawer() {
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        const panel = document.getElementById('cart-panel');
+
+        drawer.classList.remove('hidden');
+        window.requestAnimationFrame(function () {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCartDrawer() {
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        const panel = document.getElementById('cart-panel');
+
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-x-full');
+        window.setTimeout(function () {
+          drawer.classList.add('hidden');
+        }, 320);
+      }
+
+      // Kontrol Modal Konfirmasi Custom (Pengganti confirm())
+      function openConfirmModal() {
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // Inisialisasi Seluruh Event Listener
+      function initEvents() {
+        // Mobile Hamburger Menu
+        const btnMobileMenu = document.getElementById('btn-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+
+        btnMobileMenu.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+          btnMobileMenu.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            btnMobileMenu.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Filter Kategori
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const category = btn.getAttribute('data-category') || 'Semua';
+            state.selectedCategory = category;
+
+            filterBtns.forEach(function (b) {
+              b.className =
+                'filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-krem-light text-zaitun-dark border border-krem-dark hover:border-zaitun';
+            });
+            btn.className =
+              'filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-zaitun text-krem shadow-sm';
+
+            renderCatalog();
+          });
+        });
+
+        // Pencarian Real-Time
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', function (e) {
+          state.searchQuery = sanitizeText(e.target.value, 60);
+          renderCatalog();
+        });
+
+        // Reset Filter & Pencarian
+        function resetFilters() {
+          state.selectedCategory = 'Semua';
+          state.searchQuery = '';
+          searchInput.value = '';
+          filterBtns.forEach(function (b) {
+            const isAll = b.getAttribute('data-category') === 'Semua';
+            b.className = isAll
+              ? 'filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-zaitun text-krem shadow-sm'
+              : 'filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-krem-light text-zaitun-dark border border-krem-dark hover:border-zaitun';
+          });
+          renderCatalog();
+        }
+
+        document.getElementById('btn-reset-filter').addEventListener('click', resetFilters);
+        document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
+
+        // Drawer Keranjang
+        document.getElementById('btn-open-cart').addEventListener('click', openCartDrawer);
+        document.getElementById('btn-close-cart').addEventListener('click', closeCartDrawer);
+        document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+        document.getElementById('btn-cart-browse').addEventListener('click', function () {
+          closeCartDrawer();
+          document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Modal Konfirmasi Kosongkan Keranjang
+        document.getElementById('btn-clear-cart-prompt').addEventListener('click', openConfirmModal);
+        document.getElementById('btn-modal-cancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('btn-modal-confirm').addEventListener('click', function () {
+          clearAllCart();
+          closeConfirmModal();
+        });
+
+        // Tombol WhatsApp (Checkout, Hero, Footer)
+        document.getElementById('btn-checkout-wa').addEventListener('click', handleWhatsAppCheckout);
+        document.getElementById('btn-hero-wa').addEventListener('click', openGeneralWhatsApp);
+        document.getElementById('btn-footer-wa').addEventListener('click', openGeneralWhatsApp);
+
+        // Tutup Drawer/Modal dengan tombol Escape
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeCartDrawer();
+            closeConfirmModal();
+          }
+        });
+      }
+
+      // Jalankan Aplikasi saat DOM Siap
+      window.addEventListener('DOMContentLoaded', function () {
+        renderCatalog();
+        renderCart();
+        initEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
